@@ -28,5 +28,15 @@ const okPhone=p=>{const v=String(p).replace(/[\s-]/g,"");return /^(08\d{8,11}|62
 const okPw=p=>p.length>=8&&p.length<=32&&/[A-Za-z]/.test(p)&&/\d/.test(p);
 const PW_RULE="Password harus 8–32 karakter dan memuat huruf serta angka.";
 function msg(el,text,ok){el.textContent=text||"";el.className="auth-msg"+(text?(ok?" ok":" err"):"")}
-window.LmjCore={K,store,esc,newSalt,hashPw,users,sid,user,setSession,clearSession,okEmail,okPhone,okPw,PW_RULE,msg,go:u=>location.replace(u)};
+window.LmjCore = {
+  K, store, esc, newSalt, hashPw, users, sid, user,
+  setSession, clearSession, okEmail, okPhone, okPw,
+  PW_RULE, msg, go: u => location.replace(u)
+};
+
+// Ekspor untuk pengujian Jest tanpa mengganggu penggunaan di browser.
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = window.LmjCore;
+}
 })();
+
