@@ -1,27 +1,9 @@
 {
   "name": "website-kecamatan-lumajang",
-  "version": "9.0.0",
+  "version": "1.0.0",
   "private": true,
-  "scripts": {
-    "test": "jest",
-    "test:coverage": "jest --coverage"
-  },
-  "devDependencies": {
-    "jest": "^29.7.0",
-    "jest-environment-jsdom": "^29.7.0"
-  },
-  "jest": {
-    "testEnvironment": "jsdom",
-    "collectCoverageFrom": [
-      "assets/js/auth-core.js"
-    ],
-    "coverageReporters": [
-      "text",
-      "html",
-      "lcov"
-    ],
-    "setupFiles": [
-      "<rootDir>/tests/setup.js"
-    ]
-  }
+  "description": "Unit tests for Website Kecamatan Lumajang",
+  "scripts": {"test": "jest", "test:coverage": "jest --coverage"},
+  "devDependencies": {"jest": "^29.7.0", "jest-environment-jsdom": "^29.7.0"},
+  "jest": {"testEnvironment": "jsdom", "testMatch": ["**/tests/**/*.test.js"], "collectCoverageFrom": ["assets/js/auth-core.js"], "coverageDirectory": "coverage", "coverageReporters": ["text", "html", "lcov"]}
 }
