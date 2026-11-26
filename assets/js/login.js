@@ -7,7 +7,7 @@ document.getElementById("togglePassword").addEventListener("click",()=>{
 document.getElementById("loginForm").addEventListener("submit",e=>{
  e.preventDefault();
  const u=document.getElementById("username").value.trim(),p=document.getElementById("password").value;
- if(u==="admin"&&p==="Lumajang123!"){
+ if(LmjDomain.adminAuth(u,p,"admin","Lumajang123!")){
    sessionStorage.setItem("lumajang_admin_auth","1");
    window.location.href="admin.html";
  }else{

@@ -272,3 +272,27 @@ document.querySelectorAll(".explore-tab").forEach(btn=>{
     if(panel)panel.classList.add("active");
   });
 });
+
+/* FS-004 Pengajuan layanan online dan pelacakan nomor permohonan. */
+(()=>{
+ const form=document.getElementById('serviceRequestForm'); if(!form)return;
+ const readFile=file=>new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve({name:file.name,type:file.type,size:file.size,data:r.result});r.onerror=reject;r.readAsDataURL(file)});
+ const requests=()=>JSON.parse(localStorage.getItem('lumajang_service_requests')||'[]');
+ form.addEventListener('submit',async e=>{
+  e.preventDefault(); const files=[...document.getElementById('requestFiles').files];
+  const data={service:document.getElementById('requestService').value,name:document.getElementById('requestName').value.trim(),phone:document.getElementById('requestPhone').value.trim(),purpose:document.getElementById('requestPurpose').value.trim()};
+  const check=LmjDomain.request(data,files);const out=document.getElementById('requestMessage');
+  if(!check.valid){out.textContent=check.errors.join(' ');return;}
+  try{
+   const attachments=await Promise.all(files.map(readFile));const code=LmjDomain.requestTicket();
+   const item={id:Date.now(),code,...data,attachments,status:'Diterima',createdAt:new Date().toISOString()};
+   const all=requests();all.unshift(item);localStorage.setItem('lumajang_service_requests',JSON.stringify(all));
+   out.textContent=`Pengajuan berhasil diterima. Nomor permohonan: ${code}. Simpan nomor ini untuk pelacakan.`;form.reset();
+  }catch{out.textContent='Lampiran gagal dibaca. Silakan coba kembali.';}
+ });
+ document.getElementById('requestTrackBtn').addEventListener('click',()=>{
+  const code=document.getElementById('requestTrackCode').value.trim().toUpperCase(),out=document.getElementById('requestTrackResult');
+  if(!code){out.textContent='Masukkan nomor permohonan terlebih dahulu.';return;}
+  const item=requests().find(x=>x.code.toUpperCase()===code);out.textContent=item?`Nomor ${item.code} — Status: ${item.status}. Layanan: ${item.service}.`:`Nomor permohonan ${code} tidak ditemukan.`;
+ });
+})();

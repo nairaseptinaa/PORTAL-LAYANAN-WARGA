@@ -74,8 +74,8 @@ $("queueForm").addEventListener("submit",e=>{
   const service=$("qService").value,date=$("qDate").value,time=$("qTime").value;
   if(!service||!date||!time)return msg(m,"Lengkapi layanan, tanggal, dan jam.");
   const all=queue();
-  if(all.some(x=>x.userId===u.id&&x.date===date&&x.status==="Aktif"))return msg(m,"Anda sudah punya antrean aktif pada tanggal ini.");
-  if(all.filter(x=>x.date===date&&x.time===time&&x.status==="Aktif").length>=CAP){renderSlots();return msg(m,"Jam tersebut sudah penuh. Pilih jam lain.")}
+  const validation=window.LmjDomain?LmjDomain.queue({date,time,userId:u.id,items:all,now:new Date(),capacity:CAP}):{valid:true};
+  if(!validation.valid){renderSlots();return msg(m,validation.reason)}
   const code=`ANT-${date.replaceAll("-","")}-${String(all.filter(x=>x.date===date).length+1).padStart(3,"0")}`;
   all.push({id:Date.now(),code,userId:u.id,service,date,time,status:"Aktif"});store.set(K.QUEUE,all);
   e.target.reset();renderQueue();renderSlots();

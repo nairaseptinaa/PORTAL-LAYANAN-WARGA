@@ -228,12 +228,28 @@
             <span class="eyebrow">Pusat formulir</span>
             <h2>Formulir yang sering dibutuhkan warga.</h2>
           </div>
-          <p>Contoh formulir berikut dapat diganti dengan file resmi milik kecamatan.</p>
+          <p>Ajukan layanan secara daring dan lacak nomor permohonan. Persyaratan final tetap mengikuti SOP resmi kecamatan.</p>
         </div>
         <div class="download-grid">
           <div class="download-card"><div class="file-icon">PDF</div><div><strong>Form Permohonan Umum</strong><small>Template layanan masyarakat</small></div><button onclick="demoDownload('Form Permohonan Umum')">Unduh</button></div>
           <div class="download-card"><div class="file-icon">PDF</div><div><strong>Form Pengantar Administrasi</strong><small>Template dokumen pengantar</small></div><button onclick="demoDownload('Form Pengantar Administrasi')">Unduh</button></div>
           <div class="download-card"><div class="file-icon">PDF</div><div><strong>Form Pengaduan Warga</strong><small>Template pengaduan tertulis</small></div><button onclick="demoDownload('Form Pengaduan Warga')">Unduh</button></div>
+        </div>
+        <div class="request-panel" style="margin-top:28px;padding:24px;border:1px solid #dce8e5;border-radius:18px;background:#fff">
+          <h3>Pengajuan Layanan Online</h3>
+          <form id="serviceRequestForm">
+            <label>Layanan<select id="requestService" required><option value="">Pilih layanan</option><option>Administrasi Kependudukan</option><option>Surat Pengantar</option><option>Perizinan &amp; Rekomendasi</option><option>Layanan Sosial</option></select></label>
+            <label>Nama lengkap<input id="requestName" required minlength="3"></label>
+            <label>Nomor WhatsApp<input id="requestPhone" required></label>
+            <label>Keperluan<textarea id="requestPurpose" required minlength="5"></textarea></label>
+            <label>Lampiran dokumen (maks. 3 file, 1,5 MB/file)<input id="requestFiles" type="file" multiple accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"></label>
+            <button class="btn btn-primary" type="submit">Kirim Pengajuan</button>
+            <p id="requestMessage" role="status" aria-live="polite"></p>
+          </form>
+          <hr style="margin:22px 0">
+          <h3>Lacak Pengajuan</h3>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><input id="requestTrackCode" placeholder="Nomor permohonan"><button class="btn btn-ghost" id="requestTrackBtn" type="button">Cek Status</button></div>
+          <p id="requestTrackResult" role="status" aria-live="polite"></p>
         </div>
       </div>
     </section>
@@ -521,6 +537,7 @@
   </div>
 
   <div id="toast" class="toast"></div>
+  <script src="assets/js/domain.js"></script>
   <script src="assets/js/app.js"></script>
   <script src="assets/js/auth-core.js"></script>
   <script src="assets/js/auth.js"></script>

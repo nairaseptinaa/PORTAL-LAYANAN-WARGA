@@ -24,9 +24,9 @@ function setSession(id,remember){
 }
 const clearSession=()=>{sessionStorage.removeItem(K.SESS);localStorage.removeItem(K.SESS)};
 const okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
-const okPhone=p=>/^(08|\+628|628)\d{8,11}$/.test(p.replace(/[\s-]/g,""));
-const okPw=p=>p.length>=8&&/[A-Za-z]/.test(p)&&/\d/.test(p);
-const PW_RULE="Password minimal 8 karakter dan memuat huruf serta angka.";
+const okPhone=p=>{const v=String(p).replace(/[\s-]/g,"");return /^(08\d{8,11}|628\d{8,10}|\+628\d{8,10})$/.test(v)};
+const okPw=p=>p.length>=8&&p.length<=32&&/[A-Za-z]/.test(p)&&/\d/.test(p);
+const PW_RULE="Password harus 8–32 karakter dan memuat huruf serta angka.";
 function msg(el,text,ok){el.textContent=text||"";el.className="auth-msg"+(text?(ok?" ok":" err"):"")}
 window.LmjCore={K,store,esc,newSalt,hashPw,users,sid,user,setSession,clearSession,okEmail,okPhone,okPw,PW_RULE,msg,go:u=>location.replace(u)};
 })();

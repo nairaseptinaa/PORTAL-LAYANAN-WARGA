@@ -1,0 +1,224 @@
+TAP version 13
+# Subtest: FS-001 Autentikasi Warga
+    # Subtest: validasi WhatsApp 081234567890
+    ok 1 - validasi WhatsApp 081234567890
+      ---
+      duration_ms: 0.964986
+      type: 'test'
+      ...
+    # Subtest: validasi WhatsApp +6281234567890
+    ok 2 - validasi WhatsApp +6281234567890
+      ---
+      duration_ms: 0.367535
+      type: 'test'
+      ...
+    # Subtest: validasi WhatsApp 6281234567890
+    ok 3 - validasi WhatsApp 6281234567890
+      ---
+      duration_ms: 0.123997
+      type: 'test'
+      ...
+    # Subtest: validasi WhatsApp 071234567890
+    ok 4 - validasi WhatsApp 071234567890
+      ---
+      duration_ms: 0.124018
+      type: 'test'
+      ...
+    # Subtest: validasi WhatsApp 081234567
+    ok 5 - validasi WhatsApp 081234567
+      ---
+      duration_ms: 10.509404
+      type: 'test'
+      ...
+    # Subtest: validasi WhatsApp 62812345678901
+    ok 6 - validasi WhatsApp 62812345678901
+      ---
+      duration_ms: 0.492263
+      type: 'test'
+      ...
+    # Subtest: validasi password panjang/konten 8
+    ok 7 - validasi password panjang/konten 8
+      ---
+      duration_ms: 3.677441
+      type: 'test'
+      ...
+    # Subtest: validasi password panjang/konten 8
+    ok 8 - validasi password panjang/konten 8
+      ---
+      duration_ms: 0.492703
+      type: 'test'
+      ...
+    # Subtest: validasi password panjang/konten 7
+    ok 9 - validasi password panjang/konten 7
+      ---
+      duration_ms: 0.529679
+      type: 'test'
+      ...
+    # Subtest: validasi password panjang/konten 34
+    ok 10 - validasi password panjang/konten 34
+      ---
+      duration_ms: 0.342838
+      type: 'test'
+      ...
+    # Subtest: validasi password panjang/konten 8
+    ok 11 - validasi password panjang/konten 8
+      ---
+      duration_ms: 0.161123
+      type: 'test'
+      ...
+    # Subtest: validasi password panjang/konten 8
+    ok 12 - validasi password panjang/konten 8
+      ---
+      duration_ms: 0.094432
+      type: 'test'
+      ...
+    1..12
+ok 1 - FS-001 Autentikasi Warga
+  ---
+  duration_ms: 27.27247
+  type: 'test'
+  ...
+# Subtest: FS-002 Akun Saya
+ok 2 - FS-002 Akun Saya
+  ---
+  duration_ms: 0.216577
+  type: 'test'
+  ...
+# Subtest: FS-003 Pelaporan Insiden Warga
+ok 3 - FS-003 Pelaporan Insiden Warga
+  ---
+  duration_ms: 0.224569
+  type: 'test'
+  ...
+# Subtest: FS-004 Pengajuan Layanan Online
+    # Subtest: validasi lampiran 0
+    ok 1 - validasi lampiran 0
+      ---
+      duration_ms: 0.221765
+      type: 'test'
+      ...
+    # Subtest: validasi lampiran 1
+    ok 2 - validasi lampiran 1
+      ---
+      duration_ms: 0.235405
+      type: 'test'
+      ...
+    # Subtest: validasi lampiran 1
+    ok 3 - validasi lampiran 1
+      ---
+      duration_ms: 0.108424
+      type: 'test'
+      ...
+    # Subtest: validasi lampiran 3
+    ok 4 - validasi lampiran 3
+      ---
+      duration_ms: 0.097828
+      type: 'test'
+      ...
+    # Subtest: validasi lampiran 4
+    ok 5 - validasi lampiran 4
+      ---
+      duration_ms: 0.096035
+      type: 'test'
+      ...
+    1..5
+ok 4 - FS-004 Pengajuan Layanan Online
+  ---
+  duration_ms: 2.756982
+  type: 'test'
+  ...
+# Subtest: FS-005 Antrean Kunjungan Online
+    # Subtest: akhir pekan ditolak
+    ok 1 - akhir pekan ditolak
+      ---
+      duration_ms: 0.213843
+      type: 'test'
+      ...
+    # Subtest: lebih dari 14 hari ditolak
+    ok 2 - lebih dari 14 hari ditolak
+      ---
+      duration_ms: 0.127743
+      type: 'test'
+      ...
+    # Subtest: satu antrean aktif per akun per tanggal
+    ok 3 - satu antrean aktif per akun per tanggal
+      ---
+      duration_ms: 0.277779
+      type: 'test'
+      ...
+    # Subtest: kuota 5 penuh
+    ok 4 - kuota 5 penuh
+      ---
+      duration_ms: 1.710522
+      type: 'test'
+      ...
+    # Subtest: jam terlewat ditolak
+    ok 5 - jam terlewat ditolak
+      ---
+      duration_ms: 0.101503
+      type: 'test'
+      ...
+    1..5
+ok 5 - FS-005 Antrean Kunjungan Online
+  ---
+  duration_ms: 3.129484
+  type: 'test'
+  ...
+# Subtest: FS-006 Informasi dan Berita Publik
+ok 6 - FS-006 Informasi dan Berita Publik
+  ---
+  duration_ms: 0.156977
+  type: 'test'
+  ...
+# Subtest: FS-007 Autentikasi Admin
+ok 7 - FS-007 Autentikasi Admin
+  ---
+  duration_ms: 0.074282
+  type: 'test'
+  ...
+# Subtest: FS-008 Pengelolaan Laporan Admin
+    # Subtest: pencarian dan filter status
+    ok 1 - pencarian dan filter status
+      ---
+      duration_ms: 0.273954
+      type: 'test'
+      ...
+    # Subtest: ubah status valid
+    ok 2 - ubah status valid
+      ---
+      duration_ms: 0.131749
+      type: 'test'
+      ...
+    # Subtest: status di luar enum ditolak
+    ok 3 - status di luar enum ditolak
+      ---
+      duration_ms: 0.060992
+      type: 'test'
+      ...
+    # Subtest: pagination halaman
+    ok 4 - pagination halaman
+      ---
+      duration_ms: 0.200072
+      type: 'test'
+      ...
+    # Subtest: pagination membatasi halaman
+    ok 5 - pagination membatasi halaman
+      ---
+      duration_ms: 0.069725
+      type: 'test'
+      ...
+    1..5
+ok 8 - FS-008 Pengelolaan Laporan Admin
+  ---
+  duration_ms: 1.705185
+  type: 'test'
+  ...
+1..8
+# tests 35
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 120.341634
